@@ -1,0 +1,3 @@
+Tectonic offline build using previously cached TeX inputs: passed.
+BibTeX with amsplain: passed. Undefined citations or references: none.
+PDF: 2 pages, letter. Rendered pages inspected. No author line.

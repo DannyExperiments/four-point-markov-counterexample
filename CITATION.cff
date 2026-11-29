@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the version record when referring to this result."
+title: "A four-point counterexample for the farthest-of-two stationary-law map"
+authors:
+  - name: "DannyExperiments"
+version: "1.0.0"
+doi: "10.5281/zenodo.24639738"
+repository-code: "https://github.com/DannyExperiments/four-point-markov-counterexample"
+keywords:
+  - stationary distributions
+  - Markov chains
+  - finite metric spaces
+  - order statistics
+  - discrete dynamical systems
+  - attracting invariant sets
+date-released: 2026-11-29

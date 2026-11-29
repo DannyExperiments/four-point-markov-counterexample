@@ -1,0 +1,3 @@
+# Lean coverage
+
+Lean 4.30.0 uses its standard library. Run `lean -DwarningAsError=true FourPoint.lean` here. The finite domain has four elements and the rank function is bitwise xor. The kernel checks that every distinct pair splits the observer states equally, counts the four polynomial coefficients for every output on the fixed line, proves the resulting homogeneous stationarity polynomial over the rationals and verifies the three integer character and stationary-derivative equations. The coefficient identities apply to the real polynomial in the paper by the same integer expansion. Smoothness, local bounds and convergence of the nonlinear iteration are proved in the manuscript. [Axiom report](../receipts/lean-axioms.txt)

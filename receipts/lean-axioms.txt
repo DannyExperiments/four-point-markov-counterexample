@@ -1,0 +1,5 @@
+'FourPoint.all_fixed_line_coefficients' depends on axioms: [propext]
+'FourPoint.fixed_line_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourPoint.stationary_derivative_equations' depends on axioms: [propext]
+'FourPoint.uniform_pair_split' depends on axioms: [propext]
+'FourPoint.character_equation' depends on axioms: [propext]

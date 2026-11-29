@@ -1,0 +1,79 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hmargin=1in,top=.80in,bottom=.78in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\D}{\Delta^\circ}
+\title[An attracting line of four-point laws]{A four-point counterexample for the farthest-of-two stationary-law map}
+\date{29 November 2026}
+\begin{document}
+\begin{abstract}
+On a four-point metric space with six distinct nonzero distances, iterate the map that sends a sampling law to the stationary distribution of its farthest-of-two chain. We exhibit an open set in the three-dimensional simplex whose orbits converge to full-support fixed laws. This disproves Conjecture 5 of Aldous, Cruz and Feng. At the uniform law the transverse multipliers of a line of fixed points are $2/3$ and $4/5$. A symmetry of the distance ranks, despite distinct metric lengths, gives the derivative directly.
+\end{abstract}
+\maketitle
+\section{The question}
+Fix a sampling law $p$ on a finite metric space. From vertex $x$ draw two independent vertices with law $p$ and move to the farther one. Denote the transition matrix by $K(p)$ and its stationary row law by $F(p)$. The general existence and uniqueness theorem appears in \cite{partone}. The iteration of interest recomputes the entire kernel from its stationary law at each step:
+\[
+ p^{(m+1)}=F(p^{(m)}).
+\]
+Conjecture~5 in \cite[\S5.1, pp.~14--15]{parttwo} predicts, for finite spaces with distinct distances, that for almost all starting laws the limit of the $j$th-nearest-of-$k$ stationary-law iteration is a point mass or a uniform two-point law. Almost all refers to uniform measure on the full probability simplex. We take $j=k=2$.
+
+\begin{theorem}
+There is a four-point metric with all six unordered distances distinct and a nonempty open set in the interior of its probability simplex such that $F^m(p)$ converges to a probability law positive on all four vertices for every $p$ in that set.
+\end{theorem}
+
+\section{Ranks and stationarity}
+Label the vertices $0,1,2,3$, with group operation bitwise xor, written $\oplus$. Use the metric
+\[
+(d(x,y))=\begin{pmatrix}
+0&110&140&170\\110&0&171&141\\140&171&0&111\\170&141&111&0
+\end{pmatrix}.
+\]
+The six off-diagonal distances are distinct and $171<2\cdot110$, giving the triangle inequalities. The rank of $y$ as seen from $x$, starting at zero, is $r(x,y)=x\oplus y$. Repeated samples pick that same vertex. For a row law $p$ in the interior $\D$, counting ordered sample pairs gives
+\[
+ K_{xy}(p)=p_y^2+2p_y\sum_{r(x,z)<r(x,y)}p_z .
+\]
+Every entry is positive. The normalized stationary system $F K=F$, $\sum F_x=1$ is nonsingular after replacing one redundant equation with normalization. As its coefficients are polynomial in $p$, the solution is smooth on $\D$.
+
+\begin{lemma}
+For the uniform row law $u=(1,1,1,1)/4$, one has $uK(p)=p$ for every sampling law $p$.
+\end{lemma}
+\begin{proof}
+Condition on two different candidates $a,b$. The involution $x\mapsto x\oplus a\oplus b$ swaps their numerical ranks at the starting point. Thus each candidate wins for two of the four uniformly weighted observers. For repeated candidates the winner equals both of them. Averaging gives the same output law as choosing either sample with equal probability, namely $p$.
+\end{proof}
+
+\begin{lemma}
+The open line segment of laws $p=(s,t,t,s)$ with $s,t>0$, $s+t=1/2$, consists of fixed points of $F$.
+\end{lemma}
+\begin{proof}
+Translation by $3$ preserves ranks and this input, so the unique stationary law is constant inside each of $A=\{0,3\}$ and $B=\{1,2\}$. At a vertex of $A$ the farthest vertex is its partner in $A$. A jump to $B$ requires both samples to miss that partner and excludes the event that both equal the current vertex. Its probability is $(1-s)^2-s^2=2t$. Similarly the reverse probability is $2s$. Balance gives stationary block masses $2s,2t$, hence stationary law $p$.
+\end{proof}
+
+\section{Contraction toward the line}
+At $u$ one has $K_{xy}(u)=(2(x\oplus y)+1)/16$. In the zero-sum tangent space write $h_d$ for the character taking value $1$ on $\{0,d\}$ and $-1$ elsewhere, for $d=1,2,3$. These characters are orthogonal. Because $K(u)$ is convolution by its first row, each character is an eigenvector; its eigenvalue is twice the sum of the kernel weights at $0,d$, less one. Thus
+\[
+ h_d K(u)=\lambda_d h_d,\qquad
+ \lambda_d=2\frac{1+(2d+1)}{16}-1=\frac{d-3}{4}.
+\]
+Differentiating $F(p)K(p)=F(p)$ at $u$ in direction $h$ gives
+\[
+ (DF(u)[h])(I-K(u))=u\,DK(u)[h]=h.
+\]
+The last equality follows by differentiating the first lemma. On the three characters the derivative therefore has multipliers $2/3,4/5,1$. The third is tangent to the fixed segment.
+
+Use orthonormal coordinates $(z,v)$ centered at $u$, with $z$ along the segment and $v$ in its two-dimensional orthogonal complement. Write $F=(F_1,F_2)$ in these coordinates. Choose $4/5<\alpha<1$. Smoothness allows a closed box $|z|\le r$, $\|v\|\le r$ inside $\D$ on which $\|D_v F_2\|\le\alpha$ and $\|D_v F_1\|\le C$ for some $C\ge1$. Since $F(z,0)=(z,0)$, integrating in $v$ gives
+\[
+ \|F_2(z,v)\|\le\alpha\|v\|,\qquad
+ |F_1(z,v)-z|\le C\|v\|.
+\]
+Choose $|z_0|<r/2$ and $\|v_0\|<\min(r/2,r(1-\alpha)/(2C))$. Induction keeps every iterate in the box: $\|v_m\|\le\alpha^m\|v_0\|$ and the total drift from $z_0$ is at most $C\|v_0\|/(1-\alpha)<r/2$. Hence $z_m$ is Cauchy and $v_m\to0$. The limit belongs to the interior fixed line. The strict starting inequalities define an open set of positive three-dimensional volume, proving the theorem.
+
+\section{Scope and checks}
+Section~5 of \cite{parttwo} already observes that a Latin rank matrix has a uniform fixed law. For another rank matrix its equation~(13) reports convergence under a one-parameter symmetric perturbation. The fixed segment and the transverse contraction here give a full-dimensional set of starting laws. This proof does not classify the remaining orbits or the nearest-of-two dynamics. The exact replay checks the metric, pairwise rank symmetry, stationarity on the line and derivative equations. Lean checks the pair split, the homogeneous fixed-line polynomial and the integer character and multiplier identities. The smoothness and open-basin argument are analytic. Internally reviewed, not peer reviewed.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

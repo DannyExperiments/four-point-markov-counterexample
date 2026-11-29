@@ -1,0 +1,5 @@
+Metric: 6 distinct distances; every candidate pair splits 2:2.
+Fixed line: four exact roots for every stationarity residual of degree at most 3.
+Character 1: stationary derivative multiplier 2/3.
+Character 2: stationary derivative multiplier 4/5.
+Character 3: stationary derivative multiplier 1.

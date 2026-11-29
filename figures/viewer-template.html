@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inside the probability simplex</title>
+<style>body{margin:2em auto;padding:0 1em;max-width:52em;font:17px system-ui,sans-serif;color:#15313a;background:#faf9f3}h1{font:normal 2em Georgia,serif}svg{display:block;width:100%;background:#fffef9;border:1px solid #d2d9d2;margin:1em 0}label{display:block;margin:.65em 0}input{vertical-align:middle;width:min(55%,25em)}</style>
+<h1>Inside the probability simplex</h1><p>Rotate the local coordinates and advance the four starting laws. Each step solves for the stationary distribution of the kernel built from the preceding law.</p><label>Rotation <input id="angle" type="range" min="-70" max="70" value="25"> <output id="a"></output></label><label>Iteration <input id="step" type="range" min="0" max="26" value="8"> <output id="n"></output></label><svg id="plot" viewBox="0 0 800 430" role="img" aria-label="Four trajectories approaching a green line of fixed distributions"></svg><p>The green segment consists of fixed laws. Open circles mark initial distributions and filled dots mark their current iterates. The grid spans the fixed direction and one transverse direction; the other transverse direction rises above the grid. Positions are displayed in an orthonormal basis centered at the uniform law.</p>
+<script>
+const paths=/*TRAJECTORIES*/[],colors=['#bc541e','#6748ad','#1267ac','#9a3453'];
+const plot=document.getElementById('plot'),angle=document.getElementById('angle'),step=document.getElementById('step');
+function draw(){
+ let t=Number(angle.value)*Math.PI/180,n=Number(step.value);document.getElementById('a').value=angle.value+'°';document.getElementById('n').value=n;plot.replaceChildren();
+ function xy([x,y,z]){return [400+1700*(x*Math.cos(t)-y*Math.sin(t)),215+1700*((x*Math.sin(t)+y*Math.cos(t))*.4-z*.9165)]}
+ function add(type,attrs){let e=document.createElementNS('http://www.w3.org/2000/svg',type);for(let [k,v] of Object.entries(attrs))e.setAttribute(k,v);plot.appendChild(e);return e}
+ function line(pts,color,w){add('polyline',{points:pts.map(p=>xy(p).join(',')).join(' '),fill:'none',stroke:color,'stroke-width':w})}
+ for(let i=-2;i<=2;i++)line([[-.17,.04*i,0],[.17,.04*i,0]],'#d4dcd4',1);
+ for(let i=-4;i<=4;i++)line([[.04*i,-.08,0],[.04*i,.08,0]],'#d4dcd4',1);
+ line([[-.17,0,0],[.17,0,0]],'#177d68',4);add('circle',{cx:400,cy:215,r:3});add('text',{x:408,y:235,fill:'#162d38'}).textContent='uniform';
+ paths.forEach((p,i)=>{line(p.slice(0,n+1),colors[i],3);[0,n].forEach((j,k)=>{let [cx,cy]=xy(p[j]);add('circle',{cx,cy,r:5,fill:k?colors[i]:'#fffef9',stroke:colors[i],'stroke-width':2})})})
+}angle.oninput=step.oninput=draw;draw();
+</script></html>
